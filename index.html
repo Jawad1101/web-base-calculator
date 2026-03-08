@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart JS Calculator</title>
+    <style>
+        body { background-color: #1e1e1e; color: white; text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .calculator { background: #333; padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        input { width: 260px; height: 50px; font-size: 24px; text-align: right; margin-bottom: 20px; padding: 10px; border-radius: 5px; border: none; background: #222; color: #0f0; }
+        .row { display: flex; justify-content: center; }
+        button { width: 60px; height: 60px; margin: 5px; font-size: 20px; cursor: pointer; border-radius: 10px; border: none; background: #444; color: white; transition: 0.2s; }
+        button:hover { background: #555; }
+        .operator { background: #f39c12; }
+        .operator:hover { background: #e67e22; }
+        .equals { background: #27ae60; width: 130px; }
+        .clear { background: #c0392b; width: 130px; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2 style="margin-top: 0;">JS Calculator</h2>
+        <input type="text" id="result" readonly placeholder="0">
+        
+        <div class="row">
+            <button class="clear" onclick="clearScreen()">Clear</button>
+            
+            <button class="operator" onclick="press('/')">/</button>
+            <button class="operator" onclick="press('*')">*</button>
+        </div>
+        
+        <div class="row">
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button class="operator" onclick="press('-')">-</button>
+        </div>
+        
+        <div class="row">
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button class="operator" onclick="press('+')">+</button>
+        </div>
+        
+        <div class="row">
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button onclick="press('0')">0</button>
+        </div>
+        
+        <div class="row">
+            <button onclick="press('.')">.</button>
+            <button onclick="press('(')">(</button>
+            <button onclick="press(')')">)</button>
+            <button class="equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let screen = document.getElementById('result');
+
+        function press(val) {
+            // Logic: Khali screen par operator block karna (siwaye minus ke)
+            if (screen.value === "" && isNaN(val) && val !== "-") return;
+            screen.value += val;
+        }
+
+        function clearScreen() {
+            screen.value = "";
+        }
+
+        function calculate() {
+            try {
+                // eval() string ko solve karta hai
+                let result = eval(screen.value); 
+                
+                // Infinity check (e.g. 5/0)
+                if (!isFinite(result)) {
+                    screen.value = "Math Error";
+                } else {
+                    screen.value = result;
+                }
+            } catch (error) {
+                // Syntax error handling
+                screen.value = "Error!";
+            }
+        }
+    </script>
+</body>
+</html>
